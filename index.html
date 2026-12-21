@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용의기사2 떠치버전 — 리메이크 (PC · 안드로이드)</title>
+<meta name="description" content="용의기사2를 새로 그린 화면과 음악으로 다시 만든 팬 리메이크. 30장과 엔딩까지, PC와 안드로이드에서 플레이할 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="용의기사2 떠치버전 — 리메이크">
+<meta property="og:description" content="새로 그린 화면과 음악으로 다시 만든 용의기사2. PC · 안드로이드">
+<meta property="og:image" content="https://dduche.github.io/img/og.jpg">
+<meta property="og:url" content="https://dduche.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0d1022;--panel:#151a33;--line:#2a3157;--text:#eef1fb;--sub:#a9b0cf;--acc:#ffa828;--acc2:#ffcf7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all}
+a{color:var(--acc2)}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* 첫 화면 */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;
+  background:url(img/hero.jpg) center 20%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,16,34,0) 25%,rgba(13,16,34,.72) 62%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:56px}
+.logo{width:min(520px,82vw);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+h1{font-size:clamp(40px,7vw,78px);font-weight:800;line-height:1.1;margin-top:6px;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+h1 small{display:block;font-size:.42em;color:var(--acc);font-weight:700;margin-top:10px}
+.lead{color:#dfe3f5;font-size:18px;margin-top:12px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--acc);color:#1a1208}
+.btn.sec{background:rgba(21,26,51,.85);color:var(--text);border:2px solid var(--acc)}
+.btn span{font-weight:500;font-size:14px;opacity:.8}
+.note{font-size:14px;color:var(--sub);margin-top:14px}
+.badge{display:inline-block;background:rgba(255,168,40,.15);color:var(--acc2);border:1px solid rgba(255,168,40,.5);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:8px}
+
+/* 본문 */
+section{padding:72px 0}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.25}
+h2 em{font-style:normal;color:var(--acc)}
+.kicker{color:var(--acc);font-size:13px;font-weight:700;letter-spacing:.12em;margin-bottom:6px}
+.desc{color:var(--sub);margin-top:10px;font-size:17px}
+.video{margin-top:26px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video video{width:100%;height:auto}
+
+.feat{display:grid;gap:56px;margin-top:34px}
+.f{display:grid;grid-template-columns:1fr;gap:16px}
+.f img{border-radius:12px;border:1px solid var(--line)}
+.f h3{font-size:22px;font-weight:800}
+.f p{color:var(--sub)}
+
+.secret{position:relative;border-radius:18px;overflow:hidden;border:2px solid rgba(255,168,40,.6);margin-top:30px}
+.secret img{width:100%}
+.secret .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;
+  background:linear-gradient(180deg,transparent,rgba(13,16,34,.92))}
+.secret .cap b{font-size:24px;color:var(--acc2)}
+.secret .cap p{color:#dfe3f5;margin-top:4px}
+
+.dl{display:grid;grid-template-columns:1fr;gap:18px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{font-size:21px;font-weight:800}
+.card ol{margin:12px 0 0 20px;color:var(--sub)}
+.card li{margin:4px 0}
+.card .btn{margin-top:16px}
+.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--sub);word-break:break-all;margin-top:12px}
+.safe{margin-top:18px}
+.safe ul{margin:10px 0 0 20px;color:var(--sub)}
+
+.cafe{text-align:center;background:linear-gradient(135deg,#1b2246,#151a33);border:1px solid var(--line);border-radius:18px;padding:44px 20px}
+.cafe .btn{margin-top:18px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:#7d84a6;font-size:13px}
+footer p+p{margin-top:6px}
+
+@media(max-width:819px){
+  .hero{min-height:auto;background-size:100% auto;background-position:top center;background-color:var(--bg);padding-top:44vw}
+  .hero::after{background:linear-gradient(180deg,rgba(13,16,34,0) 0,rgba(13,16,34,0) 26vw,rgba(13,16,34,.7) 40vw,var(--bg) 47vw)}
+}
+@media(min-width:820px){
+  .f{grid-template-columns:1.35fr 1fr;align-items:center;gap:34px}
+  .f.r{grid-template-columns:1fr 1.35fr}
+  .f.r .pic{order:2}
+  .dl{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Flame Dragon 2 — Legend of Golden Castle">
+    <h1>용의기사2 떠치버전<small>새로 그린 화면과 음악으로 다시</small></h1>
+    <p class="lead">30장과 엔딩까지 끝까지 플레이할 수 있습니다.</p>
+    <div class="btns">
+      <a class="btn pri" href="https://github.com/DDuche/DDuche_FD2_Andriod/releases/latest/download/fd2.apk">안드로이드 받기 <span>APK</span></a>
+      <a class="btn sec" href="https://github.com/DDuche/DDuche_FD2_PC/releases/latest/download/fd2-windows.zip">PC 받기 <span>Windows 10·11</span></a>
+    </div>
+    <p class="note">v0.95 시험판 · 무료 · <a href="#download">설치 방법과 바이러스 검사 결과</a></p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="kicker">TRAILER</div>
+      <h2>먼저 <em>영상</em>으로 보세요</h2>
+      <div class="video">
+        <video controls playsinline preload="metadata" poster="img/poster.jpg">
+          <source src="trailer.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">WHAT'S NEW</div>
+      <h2>그 시절 그대로, <em>더 선명하게</em></h2>
+      <div class="feat">
+        <div class="f">
+          <img class="pic" src="img/02_graphics.jpg" alt="새로 그린 전투 배경" loading="lazy">
+          <div><h3>전투 배경을 새로 그렸습니다</h3><p>해안, 숲, 설원, 화염 지대까지. 큰 화면에 맞게 하나하나 다시 그렸습니다.</p></div>
+        </div>
+        <div class="f r">
+          <img class="pic" src="img/05_mobile2.jpg" alt="휴대폰 화면" loading="lazy">
+          <div><h3>손안의 용의기사2</h3><p>안드로이드 휴대폰으로 어디서나. 세로로 한 손에, 가로로 넓게. 돌리면 바로 바뀝니다.</p></div>
+        </div>
+        <div class="f">
+          <img class="pic" src="img/04_screens.jpg" alt="타이틀부터 전투까지" loading="lazy">
+          <div><h3>타이틀부터 전투까지 휴대폰에 맞춤</h3><p>손가락으로 고르고, 이동하고, 싸웁니다. 화면 키패드도 있습니다.</p></div>
+        </div>
+        <div class="f r">
+          <img class="pic" src="img/06_keypad.jpg" alt="키패드 길게 누르기" loading="lazy">
+          <div><h3>길게 누르면</h3><p>아군 위에서 A = 도구 사용·스테이터스 보기, 빈 땅에서 A = 바로 전황 기록, B = 게임 설정 창.</p></div>
+        </div>
+        <div class="f">
+          <img class="pic" src="img/09_difficulty.jpg" alt="난이도 조절" loading="lazy">
+          <div><h3>내 손에 맞는 난이도</h3><p>여섯 가지를 직접 고르거나, 매우 쉬움부터 매우 어려움까지 다섯 단계 중 하나를 고르면 됩니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">SECRET SHOP</div>
+      <h2>그 <em>비밀상점</em>, 기억하시죠?</h2>
+      <p class="desc">스테이지 사이 거점에서 숨은 입구를 찾아 정해진 횟수만큼 두드려 보세요.</p>
+      <div class="secret">
+        <img src="img/secret_shop.jpg" alt="비밀상점 주인" loading="lazy">
+        <div class="cap"><b>"??? 입장하시겠습니까?"</b><p>주인은 새로 그린 모습으로 기다리고 있습니다.</p></div>
+      </div>
+      <div class="feat" style="margin-top:30px">
+        <div class="f">
+          <img class="pic" src="img/07_secret.jpg" alt="비밀상점 들어가는 법" loading="lazy">
+          <div><h3>들어가는 법</h3><p>숨은 입구 앞에 사울을 세우고, 그 자리에서 사울을 정해진 횟수만큼 누르면 됩니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">MADE WITH OUR OWN TOOL</div>
+      <h2>이 게임을 위해 <em>SRPG 툴</em>부터 만들었습니다</h2>
+      <div class="feat">
+        <div class="f">
+          <img class="pic" src="img/11_tool.jpg" alt="DDuche SRPG Tool" loading="lazy">
+          <div><h3>DDuche SRPG Tool</h3><p>맵, 이벤트, 전투 연출까지 이 툴로 만들었습니다. 툴 모양이 더 갖춰지면 공개할 예정입니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="kicker">DOWNLOAD</div>
+      <h2>지금 <em>플레이</em>해 보세요</h2>
+      <p class="desc">v0.95 시험판입니다. 이상한 곳을 찾으면 게임 설정 창 맨 아래 <b>[버그 리포트 보내기]</b>로 알려 주세요.</p>
+      <div class="dl">
+        <div class="card">
+          <h3>안드로이드 (7.0 이상)</h3>
+          <ol>
+            <li>휴대폰에서 아래 단추로 APK를 받아 엽니다.</li>
+            <li>'출처를 알 수 없는 앱 설치'를 물으면 그 브라우저에만 허용합니다.</li>
+            <li>예전 판을 쓰셨다면 지우지 말고 덮어 설치하세요. 저장이 남습니다.</li>
+          </ol>
+          <a class="btn pri" href="https://github.com/DDuche/DDuche_FD2_Andriod/releases/latest/download/fd2.apk">안드로이드 받기</a>
+          <p class="hash">SHA-256 483e79605a44e390ad49cd9150c3c016c2296b36736dae5c9bfb0f9bcde17e7f</p>
+        </div>
+        <div class="card">
+          <h3>PC (Windows 10·11)</h3>
+          <ol>
+            <li>zip을 받아 <b>압축을 폴더째</b> 풉니다.</li>
+            <li>폴더 안 실행 파일을 실행합니다.</li>
+            <li>'알 수 없는 게시자'라고 막으면 <b>추가 정보 › 실행</b>을 누릅니다.</li>
+          </ol>
+          <a class="btn pri" href="https://github.com/DDuche/DDuche_FD2_PC/releases/latest/download/fd2-windows.zip">PC 받기</a>
+          <p class="hash">SHA-256 4e53cc0f815afe26cec1d98d4f83a857c9d11f5e883841551ec2cde7c6a43439</p>
+        </div>
+      </div>
+      <div class="card safe">
+        <h3>안전</h3>
+        <ul>
+          <li>인터넷을 쓰지 않습니다(안드로이드 권한: 진동뿐).</li>
+          <li>바이러스 검사 결과(VirusTotal): <a href="https://www.virustotal.com/gui/file/483e79605a44e390ad49cd9150c3c016c2296b36736dae5c9bfb0f9bcde17e7f" target="_blank" rel="noopener">안드로이드</a> · <a href="https://www.virustotal.com/gui/file/4e53cc0f815afe26cec1d98d4f83a857c9d11f5e883841551ec2cde7c6a43439" target="_blank" rel="noopener">PC</a></li>
+          <li>파이썬으로 만든 게임이라 백신 한두 곳이 잘못 잡을 수 있습니다(대부분 통과).</li>
+          <li>모든 판: <a href="https://github.com/DDuche/DDuche_FD2_Andriod/releases" target="_blank" rel="noopener">안드로이드 릴리스</a> · <a href="https://github.com/DDuche/DDuche_FD2_PC/releases" target="_blank" rel="noopener">PC 릴리스</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cafe">
+        <h2>자세한 이야기는 <em>카페</em>에서</h2>
+        <p class="desc">바뀐 점, 진행 상황, 질문과 의견은 카페 글에 잘 정리되어 있습니다.</p>
+        <a class="btn sec" href="https://naver.me/5JqhqXhQ" target="_blank" rel="noopener">카페 글 보기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>용의기사2 떠치버전은 팬이 만든 비공식 리메이크입니다. 판매하지 않습니다.</p>
+    <p>용의기사2(炎龍騎士團II 黃金城之謎)와 관련된 권리는 각 권리자에게 있습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
