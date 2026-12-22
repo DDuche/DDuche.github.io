@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>다운로드 수</title>
+<style>
+:root{--bg:#0d1022;--panel:#151a33;--line:#2a3157;--ink:#eef1fb;--sub:#a9b0cf;--acc:#ffa828;--up:#5fd38d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:24px 16px 40px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:22px}
+.time{color:var(--sub);font-size:14px;margin-top:2px}
+.total{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.total b{display:block;font-size:64px;line-height:1.1;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.card b{display:block;font-size:38px;line-height:1.15}
+.up{color:var(--up);font-size:14px;font-weight:700;min-height:20px}
+button{margin-top:18px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#1a1208;font-size:18px;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+th{white-space:nowrap}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--sub);font-size:13px;margin-top:16px}
+.err{color:#ff8a7a;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>용의기사2 떠치버전 다운로드 수</h1>
+  <p class="time" id="time">불러오는 중…</p>
+  <div class="total"><span>전체</span><b id="all">-</b><div class="up" id="allUp"></div></div>
+  <div class="grid">
+    <div class="card"><span>안드로이드</span><b id="and">-</b><div class="up" id="andUp"></div></div>
+    <div class="card"><span>PC</span><b id="pc">-</b><div class="up" id="pcUp"></div></div>
+  </div>
+  <button id="go">새로고침</button>
+  <p class="err" id="err"></p>
+  <table><thead><tr><th>판</th><th>파일</th><th style="text-align:right">받은 수</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note">초록 숫자 = 이 기기에서 마지막으로 본 뒤 늘어난 수. 깃허브가 세는 값이라 몇 분 늦을 수 있습니다.</p>
+</main>
+<script>
+{
+const REPOS = [['and', 'DDuche/DDuche_FD2_Andriod', '안드로이드'], ['pc', 'DDuche/DDuche_FD2_PC', 'PC']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let prev = {};
+try { prev = JSON.parse(localStorage.getItem('fd2_dl') || '{}'); } catch (e) {}
+async function load() {
+  $('err').textContent = '';
+  $('time').textContent = '불러오는 중…';
+  try {
+    const got = {}, rows = [];
+    for (const [key, repo, label] of REPOS) {
+      const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {cache: 'no-store'});
+      if (!r.ok) throw new Error(`${label}: 깃허브 응답 ${r.status}` + (r.status === 403 ? ' (한 시간에 60번 넘게 불러서 잠시 막힘)' : ''));
+      const list = await r.json();
+      got[key] = 0;
+      for (const rel of list) for (const a of rel.assets) {
+        got[key] += a.download_count;
+        rows.push([label + ' ' + (rel.name || rel.tag_name), a.name, a.download_count]);
+      }
+    }
+    got.all = got.and + got.pc;
+    for (const k of ['all', 'and', 'pc']) {
+      $(k).textContent = got[k].toLocaleString('ko-KR');
+      const d = prev[k] == null ? 0 : got[k] - prev[k];
+      $(k + 'Up').textContent = d > 0 ? `+${d}` : '';
+    }
+    $('rows').innerHTML = rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${r[2].toLocaleString('ko-KR')}</td></tr>`).join('');
+    const now = new Date();
+    $('time').textContent = now.toLocaleString('ko-KR', {month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit'}) + ' 기준';
+    if (prev.saved && Object.keys(prev).length) $('time').textContent += ` · 지난번 본 때 ${new Date(prev.saved).toLocaleString('ko-KR', {month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit'})}`;
+    try { localStorage.setItem('fd2_dl', JSON.stringify({...got, saved: now.getTime()})); } catch (e) {}
+  } catch (e) {
+    $('time').textContent = '불러오지 못했습니다';
+    $('err').textContent = e.message;
+  }
+}
+$('go').addEventListener('click', load);
+load();
+}
+</script>
+</body>
+</html>
