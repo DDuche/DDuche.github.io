@@ -96,9 +96,9 @@ footer p+p{margin-top:6px}
 .pad{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .pad h3{font-size:22px;font-weight:800}
 .pad h3 span{color:var(--acc);font-size:15px;margin-left:8px}
-.pad img{margin:14px auto 6px;width:100%;max-width:440px}
+.pad img{margin:10px auto 4px;width:100%;max-width:320px}
 table{width:100%;border-collapse:collapse;margin-top:10px}
-td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}
 td:first-child{color:var(--acc2);font-weight:700;white-space:nowrap;width:38%}
 td:last-child{color:var(--sub)}
 .shot{border-radius:12px;border:1px solid var(--line);margin-top:22px;width:100%;max-width:720px}
@@ -110,19 +110,16 @@ td:last-child{color:var(--sub)}
 <body>
 <div class="top"><div class="wrap"><a href="./">← 용의기사2 떠치버전</a></div></div>
 <main>
-  <section class="head">
+  <section class="head" style="padding:40px 0 10px">
     <div class="wrap">
       <span class="badge">새 기능</span>
       <h1 style="font-size:clamp(34px,6vw,60px)">게임패드로 즐기기</h1>
-      <p class="desc">엑스박스 계열 게임패드를 꽂거나 블루투스로 이으면 바로 움직입니다. PC와 안드로이드 모두, C타입이든 블루투스든 똑같습니다.</p>
+      <p class="desc">엑스박스 계열 패드를 C타입이나 블루투스로 이으면 바로. PC·안드로이드 모두. 단추 배치는 두 가지 중 고릅니다.</p>
     </div>
   </section>
 
-  <section style="padding-top:20px">
+  <section style="padding:0 0 10px">
     <div class="wrap">
-      <div class="kicker">BUTTONS</div>
-      <h2>두 가지 <em>단추 배치</em></h2>
-      <p class="desc">게임 설정 창에서 마음에 드는 쪽을 고르세요. 처음에는 '기본'입니다.</p>
       <div class="two">
         <div class="pad">
           <h3>기본</h3>
@@ -142,37 +139,20 @@ td:last-child{color:var(--sub)}
           <h3>십자 명령<span>클래식 조작법과 함께</span></h3>
           <img src="img/pad_cross.png" alt="십자 명령 배치 패드 그림">
           <table>
-            <tr><td>Y · X · B · A</td><td>클래식 십자가 떠 있을 때 위 · 왼쪽 · 오른쪽 · 아래 명령을 바로 고름</td></tr>
-            <tr><td>Back</td><td>취소(십자가 떠 있을 때)</td></tr>
-            <tr><td>십자가 없을 때</td><td>기본과 같음</td></tr>
-            <tr><td>LB · RB · LT · RT</td><td>기본과 같음</td></tr>
+            <tr><td>Y · X · B · A</td><td>클래식 십자의 위 · 왼쪽 · 오른쪽 · 아래 명령</td></tr>
+            <tr><td>Back</td><td>취소</td></tr>
+            <tr><td>나머지</td><td>기본과 같음</td></tr>
           </table>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section style="padding-top:10px">
     <div class="wrap">
-      <div class="kicker">SETTINGS</div>
-      <h2>설정 창도 <em>패드 하나로</em></h2>
-      <ol class="steps">
-        <li>LB를 눌러 게임 설정 창을 엽니다.</li>
-        <li>방향으로 줄과 칸을 옮기고(고른 칸은 금색 테두리) A로 누릅니다.</li>
-        <li>'게임패드 · 설정하기'를 누르면 두 그림 중 하나를 고를 수 있습니다. B는 돌아가기입니다.</li>
-      </ol>
-      <img class="shot" src="img/gamepad_settings.jpg" alt="게임 설정 창" loading="lazy">
-      <img class="shot" src="img/gamepad_window.jpg" alt="게임패드 창" loading="lazy">
-      <p class="desc">키보드(방향키 · Enter · Esc)와 휴대폰 화면 키패드(방향 · A · B)로도 똑같이 움직입니다.</p>
-    </div>
-  </section>
-
-  <section style="padding-top:20px">
-    <div class="wrap">
-      <div class="kicker">TIP</div>
-      <h2>잘 안 맞을 때</h2>
-      <div class="tip">단추는 글자가 아니라 <b>자리</b>로 읽습니다(아래 = A, 오른쪽 = B, 왼쪽 = X, 위 = Y). 안드로이드는 어느 패드든 자리대로 맞습니다. PC에서 A·B가 뒤바뀌어 잡히면 패드의 모드 스위치를 <b>X(X-input · 엑스박스)</b>로 바꿔 주세요.</div>
-      <div class="btns"><a class="btn sec" href="./#download">게임 받으러 가기</a><a class="btn sec" href="https://naver.me/5JqhqXhQ" target="_blank" rel="noopener">카페 글 보기</a></div>
+      <p class="desc">고르는 곳: LB로 게임 설정 창 → <b>게임패드 · 설정하기</b>. 설정 창도 방향과 A·B로 움직입니다(키보드·화면 키패드도 같음).</p>
+      <div class="tip">PC에서 A·B가 뒤바뀌면 패드 모드 스위치를 <b>X(엑스박스)</b>로 바꿔 주세요.</div>
+      <div class="btns"><a class="btn sec" href="./#download">게임 받으러 가기</a></div>
     </div>
   </section>
 </main>
