@@ -24,6 +24,15 @@ th{white-space:nowrap}th,td{padding:8px 6px;border-bottom:1px solid var(--line);
 td.n{text-align:right;font-variant-numeric:tabular-nums}
 .note{color:var(--sub);font-size:13px;margin-top:16px}
 .err{color:#ff8a7a;margin-top:12px}
+.chart{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 12px 10px}
+.chart h2{font-size:16px;margin:0 4px 6px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--sub);margin:0 4px 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart svg{width:100%;height:auto;display:block}
+.chart svg text{fill:var(--sub);font-size:17px}
+.chart svg text.v{fill:var(--ink);font-size:19px;font-weight:700}
+.chart svg .grid{stroke:var(--line);stroke-width:1}
+.tip{position:fixed;pointer-events:none;background:#0b0e1d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:none;z-index:5}
 </style>
 </head>
 <body>
@@ -36,32 +45,68 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="card"><span>PC</span><b id="pc">-</b><div class="up" id="pcUp"></div></div>
   </div>
   <button id="go">새로고침</button>
+  <div class="chart"><h2>날짜별(올린 날) 받은 수</h2>
+    <div class="legend"><span><i style="background:#338ced"></i>안드로이드</span><span><i style="background:#e76624"></i>PC</span></div>
+    <svg id="bars" viewBox="0 0 600 260" role="img" aria-label="날짜별 받은 수 막대그래프"></svg></div>
+  <div class="tip" id="tip"></div>
   <p class="err" id="err"></p>
   <table><thead><tr><th>판</th><th>파일</th><th style="text-align:right">받은 수</th></tr></thead><tbody id="rows"></tbody></table>
-  <p class="note">초록 숫자 = 이 기기에서 마지막으로 본 뒤 늘어난 수. 깃허브가 세는 값이라 몇 분 늦을 수 있습니다.</p>
+  <p class="note">12-21 첫 판은 파일을 바꿔 올리며 깃허브 숫자가 지워져서, 지워지기 전 마지막으로 적어 둔 값(12-22 17:57)을 더했습니다. 실제는 이보다 조금 많을 수 있습니다.<br>초록 숫자 = 이 기기에서 마지막으로 본 뒤 늘어난 수. 깃허브가 세는 값이라 몇 분 늦을 수 있습니다.</p>
 </main>
 <script>
 {
 const REPOS = [['and', 'DDuche/DDuche_FD2_Andriod', '안드로이드'], ['pc', 'DDuche/DDuche_FD2_PC', 'PC']];
+const OLD = {date: '12-21', label: '첫 판(12-21, 지워진 파일)', and: 65, pc: 53};   // 12-22 17:57 기록 — 파일을 바꿔 올려 깃허브 숫자가 0이 됨
+const AND = '#338ced', PC = '#e76624';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let prev = {};
 try { prev = JSON.parse(localStorage.getItem('fd2_dl') || '{}'); } catch (e) {}
+function draw(byDay) {
+  const days = Object.keys(byDay).sort(), W = 600, H = 260, L = 46, R = 10, T = 30, B = 36;
+  const max = Math.max(1, ...days.map(d => byDay[d].and + byDay[d].pc));
+  const step = Math.pow(10, Math.floor(Math.log10(max))), top = Math.ceil(max / step) * step;
+  const y = v => T + (H - T - B) * (1 - v / top), slot = (W - L - R) / days.length, bw = Math.min(64, slot * 0.5);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = Math.round(top * i / 4); g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; }
+  days.forEach((d, i) => {
+    const c = byDay[d], x = L + slot * i + (slot - bw) / 2, y0 = y(0), ya = y(c.and), yp = y(c.and + c.pc);
+    const tip = `${d.replace('-', '월 ')}일 올린 판 · 안드로이드 ${c.and} · PC ${c.pc} · 합계 ${c.and + c.pc}`;
+    if (c.and) g += `<path d="M${x},${y0}V${ya + 1}H${x + bw}V${y0}Z" fill="${AND}"/>`;
+    if (c.pc) g += `<path d="M${x},${ya - 1}V${yp + 4}Q${x},${yp} ${x + 4},${yp}H${x + bw - 4}Q${x + bw},${yp} ${x + bw},${yp + 4}V${ya - 1}Z" fill="${PC}"/>`;
+    g += `<text class="v" x="${x + bw / 2}" y="${yp - 8}" text-anchor="middle">${c.and + c.pc}</text>`;
+    g += `<text x="${x + bw / 2}" y="${H - 10}" text-anchor="middle">${d.replace('-', '/')}</text>`;
+    g += `<rect x="${L + slot * i}" y="${T - 20}" width="${slot}" height="${H - T + 20}" fill="transparent" data-tip="${tip}"/>`;
+  });
+  $('bars').innerHTML = g;
+}
+$('bars').addEventListener('pointermove', e => { const t = e.target.dataset && e.target.dataset.tip; const el = $('tip');
+  if (!t) { el.style.display = 'none'; return; } el.textContent = t; el.style.display = 'block';
+  el.style.left = Math.min(e.clientX + 12, innerWidth - el.offsetWidth - 8) + 'px'; el.style.top = (e.clientY - 40) + 'px'; });
+$('bars').addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
 async function load() {
   $('err').textContent = '';
   $('time').textContent = '불러오는 중…';
   try {
-    const got = {}, rows = [];
+    const got = {}, rows = [], byDay = {};
     for (const [key, repo, label] of REPOS) {
       const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {cache: 'no-store'});
       if (!r.ok) throw new Error(`${label}: 깃허브 응답 ${r.status}` + (r.status === 403 ? ' (한 시간에 60번 넘게 불러서 잠시 막힘)' : ''));
       const list = await r.json();
-      got[key] = 0;
+      got[key] = OLD[key];
+      rows.push([label + ' ' + OLD.label, '(기록값)', OLD[key]]);
+      byDay[OLD.date] = byDay[OLD.date] || {and: 0, pc: 0};
+      byDay[OLD.date][key] += OLD[key];
       for (const rel of list) for (const a of rel.assets) {
         got[key] += a.download_count;
         rows.push([label + ' ' + (rel.name || rel.tag_name), a.name, a.download_count]);
+        const d = new Date(new Date(rel.published_at).getTime() + 9 * 3600e3);
+        const day = String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+        byDay[day] = byDay[day] || {and: 0, pc: 0};
+        byDay[day][key] += a.download_count;
       }
     }
+    draw(byDay);
     got.all = got.and + got.pc;
     for (const k of ['all', 'and', 'pc']) {
       $(k).textContent = got[k].toLocaleString('ko-KR');
