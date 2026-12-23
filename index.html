@@ -62,6 +62,21 @@ h2 em{font-style:normal;color:var(--acc)}
 .secret .cap b{font-size:24px;color:var(--acc2)}
 .secret .cap p{color:#dfe3f5;margin-top:4px}
 
+.howto{margin-top:30px;display:grid;gap:22px}
+.howto img{border-radius:12px;border:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;padding-left:52px;color:#dfe3f5;font-size:17px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#1a1208;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps b,.pcnote b{color:var(--acc2)}
+.pcnote{background:var(--panel);border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px;color:var(--sub)}
+.tt{font-size:22px;font-weight:800;margin-top:34px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.secret-t{width:100%;border-collapse:collapse;font-size:16px}
+.secret-t th{color:var(--acc2);text-align:left;padding:10px 10px;border-bottom:2px solid var(--acc);white-space:nowrap}
+.secret-t td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.secret-t td.n{white-space:nowrap}
+.secret-t td.k{font-family:ui-monospace,Consolas,monospace;color:var(--sub);white-space:nowrap}
+
 .dl{display:grid;grid-template-columns:1fr;gap:18px;margin-top:28px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
 .card h3{font-size:21px;font-weight:800}
@@ -79,6 +94,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:#7d84a6;font-s
 footer p+p{margin-top:6px}
 
 @media(max-width:819px){
+  .secret-t{font-size:13.5px}
+  .secret-t th,.secret-t td{padding:8px 5px}
   .hero{min-height:auto;background-size:100% auto;background-position:top center;background-color:var(--bg);padding-top:44vw}
   .hero::after{background:linear-gradient(180deg,rgba(13,16,34,0) 0,rgba(13,16,34,0) 26vw,rgba(13,16,34,.7) 40vw,var(--bg) 47vw)}
 }
@@ -155,17 +172,48 @@ footer p+p{margin-top:6px}
     <div class="wrap">
       <div class="kicker">SECRET SHOP</div>
       <h2>그 <em>비밀상점</em>, 기억하시죠?</h2>
-      <p class="desc">스테이지 사이 거점에서 숨은 입구를 찾아 정해진 횟수만큼 두드려 보세요.</p>
+      <p class="desc">스테이지 사이 거점마다 숨은 입구가 있습니다. 아래 순서와 표대로 들어가 보세요.</p>
       <div class="secret">
         <img src="img/secret_shop.jpg" alt="비밀상점 주인" loading="lazy">
         <div class="cap"><b>"??? 입장하시겠습니까?"</b><p>주인은 새로 그린 모습으로 기다리고 있습니다.</p></div>
       </div>
-      <div class="feat" style="margin-top:30px">
-        <div class="f">
-          <img class="pic" src="img/07_secret.jpg" alt="비밀상점 들어가는 법" loading="lazy">
-          <div><h3>들어가는 법</h3><p>숨은 입구 앞에 사울을 세우고, 그 자리에서 사울을 정해진 횟수만큼 누르면 됩니다.</p></div>
-        </div>
+      <div class="howto">
+        <ol class="steps">
+          <li><b>스테이지 사이 거점</b>에서 사울을 그 장의 <b>숨은 입구 시설</b> 앞에 세웁니다. 입장 확인 창이 떠도 그대로 둡니다.</li>
+          <li>그 자리에 선 <b>사울을 손가락으로</b> 정해진 횟수만큼 누릅니다. A 단추가 아니라 사울 그림을 직접 누릅니다.</li>
+          <li>사울이 비밀상점 입구로 옮겨 가고 <b>'??? 입장하시겠습니까?'</b>가 뜨면 YES.</li>
+        </ol>
+        <p class="pcnote">휴대폰은 위 순서대로, 횟수는 아래 표대로 누릅니다. PC에서는 입장 확인 창이 떠 있는 동안 기본 게임처럼 <b>키 조합</b>(아래 표 맨 오른쪽)을 누르면 들어갑니다.</p>
       </div>
+      <h3 class="tt">스테이지별 숨은 입구</h3>
+      <div class="tablewrap"><table class="secret-t">
+        <thead><tr><th>다음 스테이지</th><th>입구</th><th>횟수</th><th>PC 키</th></tr></thead>
+        <tbody>
+          <tr><td>2장 · 로터촌</td><td>주점</td><td class="n">2번</td><td class="k">Shift+F1</td></tr>
+          <tr><td>3장 · 사라촌가는길</td><td>무기점</td><td class="n">3번</td><td class="k">Ctrl+F2</td></tr>
+          <tr><td>4장 · 사라촌앞</td><td>출구</td><td class="n">1번</td><td class="k">Alt+F3</td></tr>
+          <tr><td>5장 · 사라촌</td><td>도구점</td><td class="n">2번</td><td class="k">Shift+F4</td></tr>
+          <tr><td>6장 · 푸리츠항</td><td>교회</td><td class="n">3번</td><td class="k">Ctrl+F5</td></tr>
+          <tr><td>7장 · 왕성가는길</td><td>주점</td><td class="n">1번</td><td class="k">Alt+F6</td></tr>
+          <tr><td>8장 · 왕성앞 전투</td><td>무기점</td><td class="n">2번</td><td class="k">Shift+F7</td></tr>
+          <tr><td>9장 · 기사의선택</td><td>출구</td><td class="n">3번</td><td class="k">Ctrl+F8</td></tr>
+          <tr><td>10장 · 동굴안 격전</td><td>도구점</td><td class="n">1번</td><td class="k">Alt+F9</td></tr>
+          <tr><td>11장 · 환상삼림</td><td>교회</td><td class="n">2번</td><td class="k">Shift+F10</td></tr>
+          <tr><td>12장 · 북산길</td><td>주점</td><td class="n">3번</td><td class="k">Ctrl+F1</td></tr>
+          <tr><td>13장 · 하스미일전쟁</td><td>무기점</td><td class="n">1번</td><td class="k">Alt+F2</td></tr>
+          <tr><td>14장 · 평원 회전</td><td>출구</td><td class="n">2번</td><td class="k">Shift+F3</td></tr>
+          <tr><td>15장 · 라카호 격전</td><td>도구점</td><td class="n">3번</td><td class="k">Ctrl+F4</td></tr>
+          <tr><td>16장 · 빙원전쟁</td><td>교회</td><td class="n">1번</td><td class="k">Alt+F5</td></tr>
+          <tr><td>17장 · 혈빙의 칼</td><td>주점</td><td class="n">2번</td><td class="k">Shift+F5</td></tr>
+          <tr><td>18장 · 망망한호수</td><td>무기점</td><td class="n">3번</td><td class="k">Ctrl+F7</td></tr>
+          <tr><td>19장 · 암흑속 저격</td><td>출구</td><td class="n">1번</td><td class="k">Alt+F8</td></tr>
+          <tr><td>20장 · 공포의 적막</td><td>도구점</td><td class="n">2번</td><td class="k">Shift+F9</td></tr>
+          <tr><td>21장 · 야쓰삼림</td><td>교회</td><td class="n">3번</td><td class="k">Ctrl+F10</td></tr>
+          <tr><td>22장 · 태고의함성</td><td>주점</td><td class="n">1번</td><td class="k">Alt+F1</td></tr>
+          <tr><td>26장 · 미지의회랑</td><td>교회</td><td class="n">2번</td><td class="k">Shift+F5</td></tr>
+          <tr><td>27장 · 운명의교착점</td><td>주점</td><td class="n">3번</td><td class="k">Ctrl+F6</td></tr>
+        </tbody>
+      </table></div>
     </div>
   </section>
 
