@@ -23,13 +23,17 @@ w.onmessage = ({ data: d }) => {
     else if (op === 'volume') a.volume = Math.max(0, Math.min(1, v)); else if (op === 'loop') a.loop = v; else if (op === 'seek') a.currentTime = v;
     else if (op === 'unload') { a.pause(); a.src = ''; snd.delete(id); } }
 };
-$('b').onclick = () => { $('b').remove(); const o = c.transferControlToOffscreen(), args = ['용의기사2.srpgproj'];
+// 시작을 누르면 전체 화면(?window = 창 그대로). 못 하는 브라우저(아이폰 사파리)는 그냥 진행. PC 전체 화면에서 Esc는 게임 취소 단추라 짧게 누르면 게임이 받음(길게 = 전체 화면 끝)
+const full = () => { if (Q.has('window') || document.fullscreenElement) return; const d = document.documentElement, ask = d.requestFullscreen || d.webkitRequestFullscreen; if (!ask) return;
+  Promise.resolve(ask.call(d, { navigationUI: 'hide' })).then(() => navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock(['Escape'])).catch(() => {}); };
+$('b').onclick = () => { full(); $('b').remove(); const o = c.transferControlToOffscreen(), args = ['용의기사2.srpgproj'];
   const phone = Q.has('phone') || matchMedia('(pointer:coarse)').matches; if (!phone) args.push('--pc'); if (!Q.has('title')) args.push('--start', Q.get('start') || 'cl_battle1');   // 시험판 = 1장 전투부터(?title = 오프닝부터, 아직 안 됨)
   w.postMessage({ type: 'init', canvas: o, ...size(), args, raw: Q.has('raw') }, [o]); };
 addEventListener('resize', () => w.postMessage({ type: 'size', ...size() }));
 const ptr = (kind, e) => w.postMessage({ type: 'pointer', kind, x: e.clientX * dpr(), y: e.clientY * dpr(), button: e.button === 2 ? 'right' : 'left', id: e.pointerId });
 c.onpointerdown = e => { c.setPointerCapture(e.pointerId); ptr('down', e); }; c.onpointermove = e => ptr(e.buttons ? 'move' : 'hover', e); c.onpointerup = c.onpointercancel = e => ptr('up', e);
 c.oncontextmenu = e => e.preventDefault(); c.onwheel = e => { for (const k of ['down', 'up']) w.postMessage({ type: 'pointer', kind: k, x: e.clientX * dpr(), y: e.clientY * dpr(), button: e.deltaY > 0 ? 'scrollup' : 'scrolldown', id: -9 }); };
+c.addEventListener('click', () => { if (matchMedia('(pointer:coarse)').matches) full(); });   // 휴대폰: 뒤로 가기로 풀렸으면 다음에 누를 때 다시
 const K = { ArrowUp: 273, ArrowDown: 274, ArrowRight: 275, ArrowLeft: 276, Enter: 13, Space: 32, NumpadEnter: 271, Escape: 27, Backspace: 8, Insert: 277, Home: 278, PageUp: 280, PageDown: 281, Delete: 127, F1: 282, F2: 283 };
 for (let i = 0; i < 10; i++) { K['Numpad' + i] = 256 + i; K['Digit' + i] = 48 + i; } for (let i = 0; i < 26; i++) K['Key' + String.fromCharCode(65 + i)] = 97 + i;
 const key = (down, e) => { const code = K[e.code]; if (!code || e.metaKey) return; e.preventDefault(); w.postMessage({ type: 'key', down, code, text: e.key.length === 1 ? e.key : '', mods: [e.shiftKey && 'shift', e.ctrlKey && 'ctrl', e.altKey && 'alt'].filter(Boolean) }); };
