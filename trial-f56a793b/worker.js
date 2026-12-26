@@ -96,7 +96,7 @@ onmessage = async e => {
     step('게임 시작'); py.runPython(`import sys, os
 os.chdir('/game'); sys.path[:0] = ['/game/web/shim', '/game']
 import web_boot`);
-    boot = py.pyimport('web_boot'); self.py = py; boot.start(m.args); boot.resize(m.w, m.h); step('끝');
+    boot = py.pyimport('web_boot'); self.py = py; boot.start(m.args, m.raw); boot.resize(m.w, m.h); step('끝');
     requestAnimationFrame(loop); setInterval(() => FS.syncfs(false, () => {}), 5000);
   } catch (err) { postMessage(['log', '오류 ' + (err.stack || err)]); postMessage(['load', '오류: ' + err, 0]); }
 };
