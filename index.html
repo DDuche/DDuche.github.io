@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>용의기사2 떠치버전 — 리메이크 (PC · 안드로이드)</title>
-<meta name="description" content="용의기사2를 새로 그린 화면과 음악으로 다시 만든 팬 리메이크. 30장과 엔딩까지, PC와 안드로이드에서 플레이할 수 있습니다.">
+<title>용의기사2 떠치버전 — 리메이크 (PC · 안드로이드 · 웹)</title>
+<meta name="description" content="용의기사2를 새로 그린 화면과 음악으로 다시 만든 팬 리메이크. 30장과 엔딩까지, PC와 안드로이드, 웹 브라우저에서 플레이할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="용의기사2 떠치버전 — 리메이크">
-<meta property="og:description" content="새로 그린 화면과 음악으로 다시 만든 용의기사2. PC · 안드로이드">
+<meta property="og:description" content="새로 그린 화면과 음악으로 다시 만든 용의기사2. PC · 안드로이드 · 웹">
 <meta property="og:image" content="https://dduche.github.io/img/og.jpg">
 <meta property="og:url" content="https://dduche.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -85,6 +85,8 @@ h2 em{font-style:normal;color:var(--acc)}
 .card .btn{margin-top:16px}
 .hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--sub);word-break:break-all;margin-top:12px}
 .safe{margin-top:18px}
+.web{margin-top:28px}
+.web+.dl{margin-top:18px}
 .safe ul{margin:10px 0 0 20px;color:var(--sub)}
 
 .cafe{text-align:center;background:linear-gradient(135deg,#1b2246,#151a33);border:1px solid var(--line);border-radius:18px;padding:44px 20px}
@@ -117,6 +119,7 @@ footer p+p{margin-top:6px}
     <div class="btns">
       <a class="btn pri" href="https://github.com/DDuche/DDuche_FD2_Andriod/releases/latest/download/fd2.apk">안드로이드 받기 <span>APK</span></a>
       <a class="btn sec" href="https://github.com/DDuche/DDuche_FD2_PC/releases/latest/download/fd2-windows.zip">PC 받기 <span>Windows 10·11</span></a>
+      <a class="btn sec" href="https://fd2.dduche.workers.dev" target="_blank" rel="noopener">웹에서 바로 하기 <span>설치 없음</span></a>
     </div>
     <p class="note">v0.99 · 무료 · <a href="#download">설치 방법과 바이러스 검사 결과</a></p>
   </div>
@@ -235,6 +238,14 @@ footer p+p{margin-top:6px}
       <div class="kicker">DOWNLOAD</div>
       <h2>지금 <em>플레이</em>해 보세요</h2>
       <p class="desc">v0.99입니다. 이상한 곳을 찾으면 게임 설정 창 › 게임 설정 탭의 <b>[버그 리포트 보내기]</b>로 알려 주세요.</p>
+      <div class="card web">
+        <h3>웹 버전 (설치 없이 바로)</h3>
+        <ol>
+          <li>아래 단추를 누르면 브라우저에서 바로 시작합니다. 오래된 휴대폰은 메모리가 모자라 멈출 수 있으니 안드로이드판을 권합니다.</li>
+          <li>저장은 그 브라우저에 남습니다. 다른 기기에서 이어 하려면 게임 설정 창에서 <b>서버에 저장</b>하고, 첫 화면의 <b>코드로 이어하기</b>를 누릅니다.</li>
+        </ol>
+        <a class="btn pri" href="https://fd2.dduche.workers.dev" target="_blank" rel="noopener">웹에서 바로 하기</a>
+      </div>
       <div class="dl">
         <div class="card">
           <h3>안드로이드 (7.0 이상)</h3>
@@ -260,7 +271,7 @@ footer p+p{margin-top:6px}
       <div class="card safe">
         <h3>안전</h3>
         <ul>
-          <li>인터넷을 쓰지 않습니다(안드로이드 권한: 진동뿐).</li>
+          <li>받아서 하는 판은 인터넷을 쓰지 않습니다(안드로이드 권한: 진동뿐).</li>
           <li>바이러스 검사 결과(VirusTotal): <a href="https://www.virustotal.com/gui/file/d6c6890c83a051c7a216ba9209a66152d4f9eef4a5cd56d2756644099a9de78b" target="_blank" rel="noopener">안드로이드</a> · <a href="https://www.virustotal.com/gui/file/78fc965838737452a866add3226bdc7cd68b4cf57ac603be4c0f2d4513f4b1f7" target="_blank" rel="noopener">PC</a></li>
           <li>파이썬으로 만든 게임이라 백신 한두 곳이 잘못 잡을 수 있습니다(대부분 통과).</li>
           <li>모든 판: <a href="https://github.com/DDuche/DDuche_FD2_Andriod/releases" target="_blank" rel="noopener">안드로이드 릴리스</a> · <a href="https://github.com/DDuche/DDuche_FD2_PC/releases" target="_blank" rel="noopener">PC 릴리스</a></li>
