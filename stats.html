@@ -20,6 +20,7 @@ h1{font-size:22px}
 .grid.web{grid-template-columns:repeat(3,1fr)}
 .web .card{padding:16px 6px}
 .web .card b{font-size:30px}
+.when{color:var(--sub);font-size:14px;min-height:22px}
 h2.sec{font-size:16px;margin:22px 4px 0}
 .up{color:var(--up);font-size:14px;font-weight:700;min-height:20px}
 button{margin-top:18px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#1a1208;font-size:18px;font-weight:700;cursor:pointer}
@@ -54,6 +55,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="card"><span>오늘</span><b id="wToday">-</b></div>
     <div class="card"><span>지금까지</span><b id="wAll">-</b></div>
   </div>
+  <h2 class="sec">웹 버전 최대 동시접속</h2>
+  <div class="grid">
+    <div class="card"><span>오늘</span><b id="wPeak">-</b><div class="when" id="wPeakAt"></div></div>
+    <div class="card"><span>지금까지</span><b id="wTop">-</b><div class="when" id="wTopAt"></div></div>
+  </div>
   <p class="err" id="wErr"></p>
   <button id="go">새로고침</button>
   <div class="chart"><h2>날짜별(올린 날) 받은 수</h2>
@@ -62,8 +68,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="tip" id="tip"></div>
   <p class="err" id="err"></p>
   <table><thead><tr><th>판</th><th>파일</th><th style="text-align:right">받은 수</th></tr></thead><tbody id="rows"></tbody></table>
-  <table id="wTable" hidden><thead><tr><th>웹 버전 날짜별</th><th style="text-align:right">접속한 사람</th></tr></thead><tbody id="wRows"></tbody></table>
-  <p class="note">12-21 첫 판은 파일을 바꿔 올리며 깃허브 숫자가 지워져서, 지워지기 전 마지막으로 적어 둔 값(12-22 17:57)을 더했습니다. 실제는 이보다 조금 많을 수 있습니다.<br>초록 숫자 = 이 기기에서 마지막으로 본 뒤 늘어난 수. 깃허브가 세는 값이라 몇 분 늦을 수 있습니다.<br>웹 버전 '지금' = 최근 4분 안에 게임을 켜 둔 사람. 같은 사람도 기기나 브라우저가 다르면 따로 셉니다.</p>
+  <table id="wTable" hidden><thead><tr><th>웹 버전 날짜별</th><th style="text-align:right">접속한 사람</th><th style="text-align:right">최대 동시접속</th></tr></thead><tbody id="wRows"></tbody></table>
+  <p class="note">12-21 첫 판은 파일을 바꿔 올리며 깃허브 숫자가 지워져서, 지워지기 전 마지막으로 적어 둔 값(12-22 17:57)을 더했습니다. 실제는 이보다 조금 많을 수 있습니다.<br>초록 숫자 = 이 기기에서 마지막으로 본 뒤 늘어난 수. 깃허브가 세는 값이라 몇 분 늦을 수 있습니다.<br>웹 버전 '지금' = 최근 4분 안에 게임을 켜 둔 사람. 같은 사람도 기기나 브라우저가 다르면 따로 셉니다.<br>최대 동시접속은 1분마다 저절로 기록합니다(12-28 오전부터).</p>
 </main>
 <script>
 {
@@ -141,8 +147,12 @@ async function web() {   // 웹 버전 접속자 — 저장 서버(fd2-save)가 
     const r = await fetch('https://fd2-save.dduche.workers.dev/count', {cache: 'no-store'}), c = await r.json();
     if (!r.ok || c.now == null) throw 0;
     $('wNow').textContent = c.now.toLocaleString('ko-KR'); $('wToday').textContent = c.today.toLocaleString('ko-KR'); $('wAll').textContent = c.all.toLocaleString('ko-KR');
+    const kst = (at, day) => new Date(at).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', ...(day && {month: 'numeric', day: 'numeric'}), hour: 'numeric', minute: '2-digit'});
+    const peaks = Object.fromEntries((c.peaks || []).map(d => [d.day, d])), t = peaks[new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)];
+    $('wPeak').textContent = t ? t.c.toLocaleString('ko-KR') : '-'; $('wPeakAt').textContent = t ? kst(t.at) : '';
+    $('wTop').textContent = c.peak ? c.peak.c.toLocaleString('ko-KR') : '-'; $('wTopAt').textContent = c.peak ? kst(c.peak.at, true) : '';
     $('wTable').hidden = !c.days.length;
-    $('wRows').innerHTML = c.days.slice().reverse().map(d => `<tr><td>${esc(d.day.slice(5))}</td><td class="n">${Number(d.c).toLocaleString('ko-KR')}</td></tr>`).join('');
+    $('wRows').innerHTML = c.days.slice().reverse().map(d => `<tr><td>${esc(d.day.slice(5))}</td><td class="n">${Number(d.c).toLocaleString('ko-KR')}</td><td class="n">${peaks[d.day] ? `${Number(peaks[d.day].c).toLocaleString('ko-KR')} (${esc(kst(peaks[d.day].at))})` : '-'}</td></tr>`).join('');
   } catch (e) { $('wErr').textContent = '웹 버전 접속자를 불러오지 못했습니다'; }
 }
 const all = () => { load(); web(); };
