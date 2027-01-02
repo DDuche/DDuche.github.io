@@ -55,6 +55,16 @@ h2 em{font-style:normal;color:var(--acc)}
 .f h3{font-size:22px;font-weight:800}
 .f p{color:var(--sub)}
 
+.edit{display:grid;grid-template-columns:1fr;gap:40px;margin-top:34px}
+.e img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.e h3{font-size:22px;font-weight:800;margin-top:14px}
+.e p{color:var(--sub);margin-top:4px}
+a.e{display:block;color:inherit;text-decoration:none}
+a.e:hover img{border-color:var(--acc)}
+.more{display:inline-block;color:var(--acc2);font-weight:700;margin-top:8px}
+.bookcard{margin-top:44px}
+.desc b{color:var(--acc2)}
+
 .secret{position:relative;border-radius:18px;overflow:hidden;border:2px solid rgba(255,168,40,.6);margin-top:30px}
 .secret img{width:100%}
 .secret .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;
@@ -106,6 +116,8 @@ footer p+p{margin-top:6px}
   .f.r{grid-template-columns:1fr 1.35fr}
   .f.r .pic{order:2}
   .dl{grid-template-columns:1fr 1fr}
+  .edit{grid-template-columns:repeat(3,1fr);gap:26px}
+  a.bookcard{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center}
 }
 </style>
 </head>
@@ -165,11 +177,33 @@ footer p+p{margin-top:6px}
           <img class="pic" src="img/pad_basic.png" alt="게임패드" loading="lazy">
           <div><h3>게임패드로도</h3><p>엑스박스 계열 패드를 C타입이나 블루투스로 이으면 바로. 단추 배치 두 가지 중 고를 수 있습니다. <a href="gamepad.html">게임패드 안내 보기</a></p></div>
         </div>
-        <div class="f r">
-          <img class="pic" src="img/09_difficulty.jpg" alt="난이도 조절" loading="lazy">
-          <div><h3>내 손에 맞는 난이도</h3><p>여섯 가지를 직접 고르거나, 매우 쉬움부터 매우 어려움까지 다섯 단계 중 하나를 고르면 됩니다.</p></div>
-        </div>
       </div>
+    </div>
+  </section>
+
+  <section id="edit">
+    <div class="wrap">
+      <div class="kicker">EDIT</div>
+      <h2>난이도부터 성장까지 <em>내 마음대로</em></h2>
+      <p class="desc">따로 에디터를 쓰지 않아도 게임 안에서 바로 바꿉니다. 타이틀 화면이나 거점 주점의 <b>톱니</b>를 누르세요.</p>
+      <div class="edit">
+        <a class="e" href="difficulty.html">
+          <img src="img/edit_difficulty.jpg" alt="난이도 조절 창" loading="lazy">
+          <h3>난이도 조절</h3><p>경험치, 적군 능력치, 이동거리, 최대 레벨까지. 다섯 단계로 한 번에 바꿀 수도 있습니다.</p><span class="more">안내 보기 →</span>
+        </a>
+        <a class="e" href="play.html">
+          <img src="img/edit_play.jpg" alt="플레이 설정 창" loading="lazy">
+          <h3>플레이 설정</h3><p>숨은 보물을 반짝이게 하고, 이동한 뒤에도 마법을 쓰고, 소지품을 20칸까지 늘립니다.</p><span class="more">안내 보기 →</span>
+        </a>
+        <a class="e" href="play.html#char">
+          <img src="img/edit_growth.jpg" alt="레벨업 보너스 창" loading="lazy">
+          <h3>캐릭터 설정</h3><p>동료마다 레벨이 오를 때 능력치가 얼마나 더 오를지 직접 정합니다.</p><span class="more">안내 보기 →</span>
+        </a>
+      </div>
+      <a class="e bookcard" href="supershop.html">
+        <img src="img/edit_magic.jpg" alt="비밀상점에서 파는 마법책" loading="lazy">
+        <div><h3>마법책을 사서 배우세요</h3><p>슈퍼상점을 켜면 비밀상점에서 마법책을 팝니다. 사서 쓰면 그 마법을 배웁니다. 공격 마법부터 소환까지 31가지를 누구나 배울 수 있습니다. 전직 물품과 능력치 약도 함께 팝니다.</p><span class="more">안내 보기 →</span></div>
+      </a>
     </div>
   </section>
 
@@ -188,7 +222,7 @@ footer p+p{margin-top:6px}
           <li>그 자리에 선 <b>사울을 손가락으로</b> 정해진 횟수만큼 누릅니다. A 단추가 아니라 사울 그림을 직접 누릅니다.</li>
           <li>사울이 비밀상점 입구로 옮겨 가고 <b>'??? 입장하시겠습니까?'</b>가 뜨면 YES.</li>
         </ol>
-        <p class="pcnote">휴대폰은 위 순서대로, 횟수는 아래 표대로 누릅니다. PC에서는 입장 확인 창이 떠 있는 동안 기본 게임처럼 <b>키 조합</b>(아래 표 맨 오른쪽)을 누르면 들어갑니다. 외우기 번거로우면 난이도 조절에서 <b>비밀상점 개방</b>을 켜세요. 숨은 방법 없이 방향키나 터치로 바로 들어갑니다.</p>
+        <p class="pcnote">휴대폰은 위 순서대로, 횟수는 아래 표대로 누릅니다. PC에서는 입장 확인 창이 떠 있는 동안 기본 게임처럼 <b>키 조합</b>(아래 표 맨 오른쪽)을 누르면 들어갑니다. 외우기 번거로우면 <a href="play.html">플레이 설정</a>에서 <b>비밀상점 개방</b>을 켜세요. 숨은 방법 없이 방향키나 터치로 바로 들어갑니다.</p>
       </div>
       <h3 class="tt">스테이지별 숨은 입구</h3>
       <div class="tablewrap"><table class="secret-t">
